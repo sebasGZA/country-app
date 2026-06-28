@@ -1,5 +1,6 @@
-import { Component, inject, resource, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { Component, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { of } from 'rxjs';
 
 import { InputSearchComponent } from "../../components/input-search/input-search.component";
 import { CountryListComponent } from '../../components/country-list/country-list.component';
@@ -14,13 +15,20 @@ export class ByCountryPageComponent {
   countryService = inject(CountryService)
   query = signal('')
 
-  countryResources = resource({
+  // countryResources = resource({
+  //   params: () => ({ query: this.query() }),
+  //   loader: async ({ params }) => {
+  //     if (!params.query) return []
+  //     return await firstValueFrom(
+  //       this.countryService.searchByCountry(params.query)
+  //     )
+  //   }
+  // })
+  countryResource = rxResource({
     params: () => ({ query: this.query() }),
-    loader: async ({ params }) => {
-      if (!params.query) return []
-      return await firstValueFrom(
-        this.countryService.searchByCountry(params.query)
-      )
+    stream: ({ params }) => {
+      if (!params.query) return of([])
+      return this.countryService.searchByCapital(params.query)
     }
   })
 }
