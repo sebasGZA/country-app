@@ -24,10 +24,16 @@ export class ByCapitalPageComponent {
       this.isLoading.set(true)
       this.hasError.set(null)
       this.countryService.searchByCapital(value)
-        .subscribe((data) => {
-          this.isLoading.set(false)
-          this.hasError.set(null)
-          this.countries.set(data)
+        .subscribe({
+          error: (err) => {
+            this.hasError.set(err)
+            this.isLoading.set(false)
+          },
+          next:(data) => {
+            this.isLoading.set(false)
+            this.hasError.set(null)
+            this.countries.set(data)
+          },
         })
     }
   }

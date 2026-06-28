@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map } from 'rxjs';
+import { catchError, map, throwError } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { RESCountryResponse } from '../interfaces/country-response.interface';
@@ -20,7 +20,10 @@ export class CountryService {
                 q: query,
             }
         }).pipe(
-            map(resp => CountryMapper.resCountryResponseToCountryArray(resp))
+            map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
+            catchError(() => {
+                return throwError(() => new Error(`${query} not found`))
+            })
         )
     }
 }
