@@ -11,6 +11,7 @@ export class CountryService {
     private http = inject(HttpClient)
 
     searchByCapital(query: string) {
+        query = query.toLowerCase()
         return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/capitals`, {
             headers: {
                 Authorization: `Bearer ${environment.apiKeyCountry}`
@@ -28,6 +29,7 @@ export class CountryService {
     }
 
     searchByCountry(query: string) {
+        query = query.toLowerCase()
         return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/names.common`, {
             headers: {
                 Authorization: `Bearer ${environment.apiKeyCountry}`
