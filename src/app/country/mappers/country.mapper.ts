@@ -5,8 +5,8 @@ export class CountryMapper {
     static resCountryToCountry(resCountry: RESCountry): Country {
         return {
             code: resCountry.codes.ccn3,
-            name: resCountry.names.official,
-            capital: resCountry.capitals[0].name,
+            name: resCountry.names.common,
+            capital: resCountry.capitals[0]?.name ?? 'N/A',
             flag: resCountry.flag.emoji,
             svg: resCountry.flag.url_svg,
             population: resCountry.population,
@@ -15,6 +15,7 @@ export class CountryMapper {
     }
 
     static resCountryResponseToCountryArray({ data: { objects } }: RESCountryResponse){
+        console.log(objects)
         return objects.map(this.resCountryToCountry)
     }
 }

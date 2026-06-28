@@ -11,7 +11,6 @@ export class CountryService {
     private http = inject(HttpClient)
 
     searchByCapital(query: string) {
-        query = query.toLowerCase();
         return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/capitals`, {
             headers: {
                 Authorization: `Bearer ${environment.apiKeyCountry}`
@@ -21,7 +20,25 @@ export class CountryService {
             }
         }).pipe(
             map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
-            catchError(() => {
+            catchError((err) => {
+                console.log(err)
+                return throwError(() => new Error(`${query} not found`))
+            })
+        )
+    }
+
+    searchByCountry(query: string) {
+        return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/names.common`, {
+            headers: {
+                Authorization: `Bearer ${environment.apiKeyCountry}`
+            },
+            params: {
+                q: query,
+            }
+        }).pipe(
+            map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
+            catchError((err) => {
+                console.log(err)
                 return throwError(() => new Error(`${query} not found`))
             })
         )
