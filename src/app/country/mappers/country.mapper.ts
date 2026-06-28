@@ -1,0 +1,20 @@
+import { RESCountry, RESCountryResponse } from "../interfaces/country-response.interface";
+import { Country } from "../interfaces/country.interface";
+
+export class CountryMapper {
+    static resCountryToCountry(resCountry: RESCountry): Country {
+        return {
+            code: resCountry.codes.ccn3,
+            name: resCountry.names.official,
+            capital: resCountry.capitals[0].name,
+            flag: resCountry.flag.emoji,
+            svg: resCountry.flag.url_svg,
+            population: resCountry.population,
+            currency: resCountry.currencies[0].name
+        }
+    }
+
+    static resCountryResponseToCountryArray({ data: { objects } }: RESCountryResponse){
+        return objects.map(this.resCountryToCountry)
+    }
+}

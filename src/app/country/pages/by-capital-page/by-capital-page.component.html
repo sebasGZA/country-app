@@ -1,2 +1,2 @@
-<country-input-search placeholder="Search by capital"/>
-<country-list />
+<country-input-search placeholder="Search by capital" (value)="onSearch($event)"/>
+<country-list [countries]="countries()" />

@@ -8,13 +8,28 @@
                 <th>Name</th>
                 <th>Capital</th>
                 <th>Population</th>
+                <th>Currency</th>
                 <th></th>
             </tr>
         </thead>
         <tbody>
+            @for(country of countries(); track country.code; let index = $index){
             <tr>
+                <td>{{index + 1}}</td>
+                <td>{{country.flag}}</td>
+                <td>
+                    <img class="w-5 h-3" [src]="country.svg" [alt]="country.name">
 
+                </td>
+                <td>{{country.name}}</td>
+                <td>{{country.capital}}</td>
+                <td>{{country.population}}</td>
+                <td>{{country.currency}}</td>
+                <td>
+                    <a class="link-primary cursor-pointer">More details...</a>
+                </td>
             </tr>
+            }
         </tbody>
     </table>
 </section>

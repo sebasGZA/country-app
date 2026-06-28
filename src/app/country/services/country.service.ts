@@ -1,0 +1,26 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { map } from 'rxjs';
+
+import { environment } from '../../../environments/environment';
+import { RESCountryResponse } from '../interfaces/country-response.interface';
+import { CountryMapper } from '../mappers/country.mapper';
+
+@Injectable({ providedIn: 'root' })
+export class CountryService {
+    private http = inject(HttpClient)
+
+    searchByCapital(query: string) {
+        query = query.toLowerCase();
+        return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/capitals`, {
+            headers: {
+                Authorization: `Bearer ${environment.apiKeyCountry}`
+            },
+            params: {
+                q: query,
+            }
+        }).pipe(
+            map(resp => CountryMapper.resCountryResponseToCountryArray(resp))
+        )
+    }
+}
