@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { CountryService } from '../../services/country.service';
+import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
 
+import { CountryService } from '../../services/country.service';
 import { InputSearchComponent } from "../../components/input-search/input-search.component";
 import { CountryListComponent } from "../../components/country-list/country-list.component";
-import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-by-capital-page',
