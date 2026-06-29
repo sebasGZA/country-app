@@ -8,13 +8,52 @@
                 <th>Name</th>
                 <th>Capital</th>
                 <th>Population</th>
+                <th>Currency</th>
                 <th></th>
             </tr>
         </thead>
         <tbody>
+            @for(country of countries(); track country.code; let index = $index){
             <tr>
+                <td>{{index + 1}}</td>
+                <td>{{country.flag}}</td>
+                <td>
+                    <img class="w-5 h-3" [src]="country.svg" [alt]="country.name">
 
+                </td>
+                <td>{{country.name}}</td>
+                <td>{{country.capital}}</td>
+                <td class="badge badge-secondary mt-3">{{country.population | number}}</td>
+                <td>{{country.currency}}</td>
+                <td>
+                    <a class="link-primary cursor-pointer" [routerLink]="['/country/by', country.code]">More
+                        details...</a>
+                </td>
             </tr>
+            }
+
+            @if(errorMessage()){
+            <tr>
+                <td colspan="8" class="text-center">
+                    {{errorMessage()}}
+                </td>
+            </tr>
+            }
+            @if(countries().length === 0 && !isLoading()){
+            <tr>
+                <td colspan="8" class="text-center">
+                    Result not found
+                </td>
+            </tr>
+            }
+
+            @if(isLoading()){
+            <tr>
+                <td colspan="8" class="text-center">
+                    Loading...
+                </td>
+            </tr>
+            }
         </tbody>
     </table>
 </section>

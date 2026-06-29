@@ -1,2 +1,7 @@
-<country-input-search placeholder="Search by country" />
-<country-list />
+<country-input-search placeholder="Search by country" (value)="query.set($event)" />
+<country-list 
+    [countries]="countryResources.value() ?? []"
+    [errorMessage]="countryResources.error()" 
+    [isEmpty]="countryResources.value()?.length === 0"
+    [isLoading]="countryResources.isLoading()"
+/>
