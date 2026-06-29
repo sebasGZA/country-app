@@ -12,6 +12,7 @@ export class CountryService {
     private http = inject(HttpClient)
     private queryCapitalCache = new Map<string, Country[]>();
     private queryCountryCache = new Map<string, Country[]>();
+    private queryRegionCache = new Map<string, Country[]>();
 
     searchByCapital(query: string) {
         query = query.toLowerCase()
@@ -55,6 +56,28 @@ export class CountryService {
             catchError((err) => {
                 console.log(err)
                 return throwError(() => new Error(`${query} not found`))
+            })
+        )
+    }
+
+    searchByRegion(region: string) {
+        if (this.queryRegionCache.has(region)) {
+            return of(this.queryRegionCache.get(region));
+        }
+        return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/region`, {
+            headers: {
+                Authorization: `Bearer ${environment.apiKeyCountry}`
+            },
+            params: {
+                q: region,
+            }
+        }).pipe(
+            map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
+            tap(countries => this.queryRegionCache.set(region, countries)),
+            delay(3000),
+            catchError((err) => {
+                console.log(err)
+                return throwError(() => new Error(`${region} not found`))
             })
         )
     }
