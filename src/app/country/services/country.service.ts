@@ -47,4 +47,22 @@ export class CountryService {
             })
         )
     }
+
+    searchByAlphaCode(code: string) {
+        return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/codes.alpha_2`, {
+            headers: {
+                Authorization: `Bearer ${environment.apiKeyCountry}`
+            },
+            params: {
+                q: code,
+            }
+        }).pipe(
+            map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
+            map(resp => resp.at(0)),
+            catchError((err) => {
+                console.log(err)
+                return throwError(() => new Error(`${code} not found`))
+            })
+        )
+    }
 }

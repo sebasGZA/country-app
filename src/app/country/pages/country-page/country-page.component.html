@@ -1,1 +1,9 @@
-<p>country-page.component works!</p>,
+@if(countryResource.error()){
+    <section class="flex flex-col items-center justify-center mt-10">
+        <h1>Country not found</h1>
+        <a routerLink="" class="link-primary cursor-pointer">Back</a>
+    </section>
+}
+<h3>
+    Name: {{countryResource.value()?.name}}
+</h3>

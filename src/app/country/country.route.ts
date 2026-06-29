@@ -23,7 +23,7 @@ export const countryRoute: Routes = [
                 component: ByStatePageComponent,
             },
             {
-                path:'by/:country',
+                path:'by/:code',
                 component: CountryPageComponent,
             },
             {
