@@ -1,4 +1,4 @@
-@if(countryResource.error() || !countryResource.value()){
+@if((countryResource.error() || !countryResource.value()) && !countryResource.isLoading()){
 <not-found />
 }
 
