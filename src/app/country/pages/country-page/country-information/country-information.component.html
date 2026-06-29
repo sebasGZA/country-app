@@ -1,0 +1,35 @@
+<section class="mx-10">
+    <h3 class="text-3xl">
+        {{country().name}}
+    </h3>
+</section>
+
+<section class="stats shadow">
+    <div class="stat place-items-center">
+        <div class="stat-title">Population</div>
+        <div class="stat-value">{{country().population | number}}</div>
+        <div class="stat-desc">{{currentYear()}}</div>
+    </div>
+    <div class="stat place-items-center">
+        <div class="stat-title">Currency</div>
+        <div class="stat-value text-secondary">{{country().currencySymbol}}</div>
+        <div class="stat-desc text-secondary">{{country().currency}}</div>
+    </div>
+    <div class="stat place-items-center">
+        <div class="stat-title">Region</div>
+        <div class="stat-value">{{country().region}}</div>
+        <div class="stat-desc">{{country().subRegion}}</div>
+    </div>
+</section>
+
+<section class="w-120 border-2">
+    <figure class="diff aspect-video" tabindex="0">
+        <div class="diff-item-1" role="img" tabindex="0">
+            <img class="blur brightness-75" [alt]="country().name" [src]="country().svg" />
+        </div>
+        <div class="diff-item-2" role="img">
+            <img [alt]="country().name" [src]="country().svg" />
+        </div>
+        <div class="diff-resizer"></div>
+    </figure>
+</section>

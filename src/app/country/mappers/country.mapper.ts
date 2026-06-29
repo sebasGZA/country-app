@@ -10,7 +10,10 @@ export class CountryMapper {
             flag: resCountry.flag.emoji,
             svg: resCountry.flag.url_svg,
             population: resCountry.population,
-            currency: resCountry.currencies[0].name
+            currency: resCountry.currencies[0].name,
+            currencySymbol: resCountry.currencies[0].symbol,
+            region: resCountry.region,
+            subRegion: resCountry.subregion ?? 'N/A',
         }
     }
 

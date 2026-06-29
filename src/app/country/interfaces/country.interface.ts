@@ -6,4 +6,7 @@ export interface Country {
     capital: string;
     population: number;
     currency: string;
+    currencySymbol: string;
+    region: string;
+    subRegion: string;
 }

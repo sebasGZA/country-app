@@ -7,7 +7,7 @@ import { CountryListComponent } from '../../components/country-list/country-list
 import { CountryService } from '../../services/country.service';
 
 @Component({
-  selector: 'by-country.component',
+  selector: 'by-country-page',
   imports: [InputSearchComponent, CountryListComponent],
   templateUrl: './by-country-page.component.html',
 })
