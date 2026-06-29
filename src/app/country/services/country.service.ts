@@ -1,17 +1,23 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, delay, map, throwError } from 'rxjs';
+import { catchError, delay, map, of, tap, throwError } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { RESCountryResponse } from '../interfaces/country-response.interface';
 import { CountryMapper } from '../mappers/country.mapper';
+import { Country } from '../interfaces/country.interface';
 
 @Injectable({ providedIn: 'root' })
 export class CountryService {
     private http = inject(HttpClient)
+    private queryCapitalCache = new Map<string, Country[]>();
+    private queryCountryCache = new Map<string, Country[]>();
 
     searchByCapital(query: string) {
         query = query.toLowerCase()
+        if (this.queryCapitalCache.has(query)) {
+            return of(this.queryCapitalCache.get(query));
+        }
         return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/capitals`, {
             headers: {
                 Authorization: `Bearer ${environment.apiKeyCountry}`
@@ -21,6 +27,7 @@ export class CountryService {
             }
         }).pipe(
             map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
+            tap(countries => this.queryCapitalCache.set(query, countries)),
             delay(3000),
             catchError((err) => {
                 console.log(err)
@@ -31,6 +38,9 @@ export class CountryService {
 
     searchByCountry(query: string) {
         query = query.toLowerCase()
+        if (this.queryCountryCache.has(query)) {
+            return of(this.queryCountryCache.get(query));
+        }
         return this.http.get<RESCountryResponse>(`${environment.apiCountryUrl}/names.common`, {
             headers: {
                 Authorization: `Bearer ${environment.apiKeyCountry}`
@@ -40,6 +50,7 @@ export class CountryService {
             }
         }).pipe(
             map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
+            tap(countries => this.queryCountryCache.set(query, countries)),
             delay(3000),
             catchError((err) => {
                 console.log(err)
