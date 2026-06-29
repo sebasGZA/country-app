@@ -15,7 +15,6 @@ export class CountryMapper {
     }
 
     static resCountryResponseToCountryArray({ data: { objects } }: RESCountryResponse){
-        console.log(objects)
         return objects.map(this.resCountryToCountry)
     }
 }

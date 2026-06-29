@@ -24,7 +24,7 @@ export class ByCountryPageComponent {
   //     )
   //   }
   // })
-  countryResource = rxResource({
+  countryResources = rxResource({
     params: () => ({ query: this.query() }),
     stream: ({ params }) => {
       if (!params.query) return of([])

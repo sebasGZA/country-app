@@ -23,10 +23,34 @@
                 </td>
                 <td>{{country.name}}</td>
                 <td>{{country.capital}}</td>
-                <td class="badge badge-secondary">{{country.population | number}}</td>
+                <td class="badge badge-secondary mt-3">{{country.population | number}}</td>
                 <td>{{country.currency}}</td>
                 <td>
-                    <a class="link-primary cursor-pointer" [routerLink]="['/country/by', country.code]">More details...</a>
+                    <a class="link-primary cursor-pointer" [routerLink]="['/country/by', country.code]">More
+                        details...</a>
+                </td>
+            </tr>
+            }
+
+            @if(errorMessage()){
+            <tr>
+                <td colspan="8" class="text-center">
+                    {{errorMessage()}}
+                </td>
+            </tr>
+            }
+            @if(countries().length === 0 && !isLoading()){
+            <tr>
+                <td colspan="8" class="text-center">
+                    Result not found
+                </td>
+            </tr>
+            }
+
+            @if(isLoading()){
+            <tr>
+                <td colspan="8" class="text-center">
+                    Loading...
                 </td>
             </tr>
             }

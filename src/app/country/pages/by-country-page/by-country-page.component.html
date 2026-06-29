@@ -1,7 +1,7 @@
 <country-input-search placeholder="Search by country" (value)="query.set($event)" />
-@if(countryResources.error()){
-    <h3 class="p-2">{{countryResources.error()}}</h3>
-}
-@if(countryResources.value()){
-    <country-list [countries]="countryResources.value()!" />
-}
+<country-list 
+    [countries]="countryResources.value() ?? []"
+    [errorMessage]="countryResources.error()" 
+    [isEmpty]="countryResources.value()?.length === 0"
+    [isLoading]="countryResources.isLoading()"
+/>
