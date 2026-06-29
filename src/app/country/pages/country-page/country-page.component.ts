@@ -14,7 +14,7 @@ export class CountryPageComponent {
   countryCode = inject(ActivatedRoute).snapshot.params['code']
 
   countryResource = rxResource({
-    params: () => ({ code: this.countryCode() }),
+    params: () => ({ code: this.countryCode }),
     stream: ({ params }) => {
       return this.countryService.searchByAlphaCode(params.code)
     }
