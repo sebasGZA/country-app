@@ -1,10 +1,24 @@
-import { Component, inject, linkedSignal, signal } from '@angular/core';
+import { Component, inject, linkedSignal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { of } from 'rxjs';
+
+import { CountryService } from '../../services/country.service';
 import { CountryListComponent } from "../../components/country-list/country-list.component";
 import { Region } from '../../types/region.type';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { CountryService } from '../../services/country.service';
-import { of } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
+
+function validateQueryParam(queryParam: string): Region {
+  const validRegion: Record<string, Region> = {
+    'africa': 'Africa',
+    'americas': 'Americas',
+    'asia': 'Asia',
+    'europe': 'Europe',
+    'oceania': 'Oceania',
+    'antartics': 'Antartics'
+  }
+
+  return validRegion[queryParam] ?? 'Americas'
+}
 
 @Component({
   selector: 'by-region-page',
@@ -25,9 +39,9 @@ export class ByRegionPageComponent {
 
   activatedRoute = inject(ActivatedRoute)
   router = inject(Router)
-  queryParam = (this.activatedRoute.snapshot.queryParams['region'] ?? '') as Region;
+  queryParam = this.activatedRoute.snapshot.queryParams['region'];
 
-  selectedRegion = linkedSignal<Region>(() => this.queryParam ?? 'Americas')
+  selectedRegion = linkedSignal<Region>(() => validateQueryParam(this.queryParam))
 
   countryResources = rxResource({
     params: () => ({ region: this.selectedRegion() }),
