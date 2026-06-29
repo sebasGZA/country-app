@@ -1,4 +1,8 @@
-<country-input-search placeholder="Search by capital" (value)="query.set($event)" />
+<country-input-search 
+    placeholder="Search by capital" 
+    (value)="query.set($event)"
+    [initialValue]="query()"
+     />
 <country-list 
     [countries]="countryResources.value() ?? []"
     [errorMessage]="countryResources.error()" 

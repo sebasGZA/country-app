@@ -29,7 +29,7 @@ export class CountryService {
         }).pipe(
             map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
             tap(countries => this.queryCapitalCache.set(query, countries)),
-            delay(3000),
+            delay(2000),
             catchError((err) => {
                 console.log(err)
                 return throwError(() => new Error(`${query} not found`))
@@ -52,7 +52,7 @@ export class CountryService {
         }).pipe(
             map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
             tap(countries => this.queryCountryCache.set(query, countries)),
-            delay(3000),
+            delay(2000),
             catchError((err) => {
                 console.log(err)
                 return throwError(() => new Error(`${query} not found`))
@@ -74,7 +74,7 @@ export class CountryService {
         }).pipe(
             map(resp => CountryMapper.resCountryResponseToCountryArray(resp)),
             tap(countries => this.queryRegionCache.set(region, countries)),
-            delay(3000),
+            delay(2000),
             catchError((err) => {
                 console.log(err)
                 return throwError(() => new Error(`${region} not found`))
